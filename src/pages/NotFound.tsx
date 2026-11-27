@@ -1,27 +1,5 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
-
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname,
-    );
-  }, [location.pathname]);
-
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-gray-600 mb-4">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 underline">
-          Return to Home
-        </a>
-      </div>
-    </div>
-  );
-};
-
-export default NotFound;
+import { Link } from 'react-router-dom';
+import { useCivic } from '@/components/CivicProvider';
+import { Empty } from '@/components/CivicUI';
+import { Button } from '@/components/ui/button';
+export default function NotFound(){const {t}=useCivic();return <Empty title={t('404 · الصفحة غير موجودة','404 · Page not found')} description={t('ربما تغير الرابط. عد إلى الخريطة للاستكشاف.','This link may have changed. Return to the map to explore.')} action={<Button asChild className="rounded-xl"><Link to="/">{t('العودة إلى الخريطة','Back to map')}</Link></Button>}/>;}

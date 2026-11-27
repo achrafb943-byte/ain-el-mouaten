@@ -1,101 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
+ :root {
+  --background: 220 43% 98%; --foreground: 216 45% 21%;
+  --card: 0 0% 100%; --card-foreground: 216 45% 21%;
+  --popover: 0 0% 100%; --popover-foreground: 216 45% 21%;
+  --primary: 217 69% 27%; --primary-foreground: 0 0% 100%;
+  --secondary: 216 55% 96%; --secondary-foreground: 217 69% 27%;
+  --muted: 216 35% 96%; --muted-foreground: 215 17% 44%;
+  --accent: 216 55% 95%; --accent-foreground: 217 69% 27%;
+  --destructive: 0 70% 47%; --destructive-foreground: 0 0% 100%;
+  --border: 217 30% 91%; --input: 217 30% 88%; --ring: 217 69% 27%;
+  --radius: .85rem;
+  --sidebar-background: 0 0% 100%; --sidebar-foreground: 216 45% 21%; --sidebar-primary: 217 69% 27%; --sidebar-primary-foreground: 0 0% 100%; --sidebar-accent: 216 55% 95%; --sidebar-accent-foreground: 217 69% 27%; --sidebar-border: 217 30% 91%; --sidebar-ring: 217 69% 27%;
+ }
+ * { @apply border-border; }
+ body { @apply bg-background text-foreground antialiased; font-family:'DM Sans','Noto Sans Arabic',sans-serif; }
+ h1,h2,h3,strong {font-family:'Manrope','Noto Sans Arabic',sans-serif;}
+ html[dir='rtl'] body,html[dir='rtl'] h1,html[dir='rtl'] h2,html[dir='rtl'] h3,html[dir='rtl'] strong {font-family:'Noto Sans Arabic','Manrope',sans-serif;}
+ button,a,input,select,textarea { -webkit-tap-highlight-color:transparent; }
+ button:focus-visible,a:focus-visible {outline:2px solid hsl(var(--ring));outline-offset:4px;}
+ ::selection {background:#dbe8fc;color:#163b76;}
 }
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground;
-  }
+@layer components {
+ .field {@apply mt-2 block w-full rounded-xl border border-input bg-white px-3.5 py-3 text-sm font-normal text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary/50 focus:ring-2 focus:ring-primary/10;}
+ .field-label {@apply block text-xs font-semibold;}
+ .filter-select {@apply w-full rounded-xl border bg-slate-50 px-3 py-2.5 text-[11px] text-slate-600 outline-none focus:border-primary/50;}
+ .section-title {@apply flex items-center gap-3 text-base font-bold;}
+ .step-number {@apply flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-xs font-bold text-primary;}
+ .status-badge {@apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[9px] font-semibold shadow-sm;}
+ .status-sent,.status-received {@apply bg-slate-100 text-slate-600;}
+ .status-progress {@apply bg-orange-50 text-orange-800;}
+ .status-fixed {@apply bg-green-50 text-green-800;}
+ .metric-icon {@apply flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl;}
+ .metric-blue {@apply bg-blue-50 text-primary;}
+ .metric-orange {@apply bg-orange-50 text-orange-700;}
+ .metric-green {@apply bg-green-50 text-green-700;}
+ .metric-purple {@apply bg-violet-50 text-violet-700;}
 }
+.leaflet-container{font-family:'DM Sans','Noto Sans Arabic',sans-serif!important;z-index:0;}
+.leaflet-control-attribution{font-size:9px!important;}
+.leaflet-control-zoom{border:0!important;box-shadow:0 2px 12px #163b7615!important;overflow:hidden;border-radius:10px!important;}
+.leaflet-control-zoom a{color:#163b76!important;border-color:#e3eaf4!important;}
+.civic-pin-wrapper{background:transparent;border:0;}
+.civic-pin{position:relative;display:flex;height:34px;width:34px;align-items:center;justify-content:center;border:3px solid white;border-radius:50% 50% 50% 4px;background:var(--pin-color);color:white;box-shadow:0 3px 9px #163b7633;transform:rotate(-45deg);}
+.civic-pin span{transform:rotate(45deg);font-size:17px;line-height:1;}
+.map-popup{padding:5px;min-width:165px;font-size:12px;color:#163b76;}
+.map-popup strong{display:block;max-width:220px;line-height:1.8;}
+.map-popup p{margin:8px 0!important;color:#66758a;font-size:11px;}
+.map-popup button{width:100%;padding:8px;background:#edf3fc;color:#163b76;border-radius:8px;font-size:11px;font-weight:700;}
+.leaflet-popup-content-wrapper{border-radius:14px!important;}
+@media (prefers-reduced-motion:no-preference){main{animation:page-enter .3s ease-out;}@keyframes page-enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}}
